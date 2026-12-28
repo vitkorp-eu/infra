@@ -1,0 +1,4 @@
+/.direnv
+*.tfstate
+*.tfstate.*
+.terraform/
