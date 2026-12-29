@@ -13,8 +13,7 @@ Deployment files.
 ## Changing the cluster
 
 `main` takes changes through pull requests only. A pull request previews the changes to
-`oracle/cluster/` with a login that can only read. Merging plans again and applies after an approval
-in the `oracle` environment.
+`oracle/cluster/` with a login that can only read. Merging is the approval: it applies them.
 
 To preview from a laptop, with access to the Oracle account and the Infisical project in
 `secretspec.toml`:

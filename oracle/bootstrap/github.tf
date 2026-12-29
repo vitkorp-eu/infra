@@ -1,15 +1,7 @@
-# The repository's side: applying waits for an approval and only runs from main.
-data "github_user" "current" {
-  username = ""
-}
-
+# The repository's side: the environment that may change Oracle only runs from main.
 resource "github_repository_environment" "oracle" {
   repository  = local.repository_name
   environment = "oracle"
-
-  reviewers {
-    users = [data.github_user.current.id]
-  }
 
   deployment_branch_policy {
     protected_branches     = false

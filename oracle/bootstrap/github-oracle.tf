@@ -41,7 +41,7 @@ locals {
   identity_domain_url  = data.oci_identity_domains.default.domains[0].url
   oracle_resource_type = "github_infra"
 
-  # Any workflow of the repository may read. Only the approved job of the apply workflow on main
+  # Any workflow of the repository may read. Only the apply workflow on main, in the oracle environment,
   # may change things.
   any_workflow   = "request.principal.type='identityfederateddomainapp', request.principal.ext_repository='${local.repository}'"
   apply_workflow = "request.principal.type='identityfederateddomainapp', request.principal.ext_workflow_ref='${local.repository}/.github/workflows/apply.yml@refs/heads/main', request.principal.ext_environment='oracle'"

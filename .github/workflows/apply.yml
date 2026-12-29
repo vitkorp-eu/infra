@@ -1,5 +1,5 @@
-# Plans the cluster on main, then applies that plan once approved.
-# Oracle lets only the approved job of this file, on main, change anything.
+# Applies the cluster on main: merging a pull request is the approval.
+# Oracle lets only this file, on main, in the oracle environment, change anything.
 name: Apply
 
 on:
@@ -14,39 +14,17 @@ permissions:
 
 concurrency: apply
 
-env:
-  INFISICAL_IDENTITY_ID: ${{ vars.INFISICAL_IDENTITY_ID }}
-
 jobs:
-  plan:
-    name: Plan the cluster
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-        with:
-          persist-credentials: false
-      - uses: cachix/install-nix-action@v32
-      - name: Plan
-        run: nix develop -c .github/tofu.sh plan -input=false -out=tfplan
-      # The plan file is encrypted, like the state.
-      - uses: actions/upload-artifact@v7
-        with:
-          name: tfplan
-          path: oracle/cluster/tfplan
-
   apply:
-    name: Apply the plan
-    needs: plan
+    name: Apply the cluster
     runs-on: ubuntu-latest
     environment: oracle
+    env:
+      INFISICAL_IDENTITY_ID: ${{ vars.INFISICAL_IDENTITY_ID }}
     steps:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
       - uses: cachix/install-nix-action@v32
-      - uses: actions/download-artifact@v8
-        with:
-          name: tfplan
-          path: oracle/cluster
       - name: Apply
-        run: nix develop -c .github/tofu.sh apply -input=false tfplan
+        run: nix develop -c .github/tofu.sh apply -input=false -auto-approve
