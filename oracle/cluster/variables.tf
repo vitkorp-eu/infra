@@ -1,6 +1,11 @@
-variable "compartment_id" {
+variable "oracle_compartment_id" {
   description = "OCID of the compartment that holds everything."
   type        = string
+}
+
+variable "tofu_state_passphrase" {
+  type      = string
+  sensitive = true
 }
 
 variable "region" {

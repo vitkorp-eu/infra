@@ -18,26 +18,26 @@ data "oci_core_services" "all" {
 }
 
 resource "oci_core_vcn" "main" {
-  compartment_id = var.compartment_id
+  compartment_id = var.oracle_compartment_id
   display_name   = "main"
   dns_label      = "main"
   cidr_blocks    = [local.vcn_cidr]
 }
 
 resource "oci_core_internet_gateway" "main" {
-  compartment_id = var.compartment_id
+  compartment_id = var.oracle_compartment_id
   vcn_id         = oci_core_vcn.main.id
   display_name   = "internet"
 }
 
 resource "oci_core_nat_gateway" "main" {
-  compartment_id = var.compartment_id
+  compartment_id = var.oracle_compartment_id
   vcn_id         = oci_core_vcn.main.id
   display_name   = "nat"
 }
 
 resource "oci_core_service_gateway" "main" {
-  compartment_id = var.compartment_id
+  compartment_id = var.oracle_compartment_id
   vcn_id         = oci_core_vcn.main.id
   display_name   = "oracle-services"
 
@@ -47,7 +47,7 @@ resource "oci_core_service_gateway" "main" {
 }
 
 resource "oci_core_route_table" "public" {
-  compartment_id = var.compartment_id
+  compartment_id = var.oracle_compartment_id
   vcn_id         = oci_core_vcn.main.id
   display_name   = "public"
 
@@ -58,7 +58,7 @@ resource "oci_core_route_table" "public" {
 }
 
 resource "oci_core_route_table" "private" {
-  compartment_id = var.compartment_id
+  compartment_id = var.oracle_compartment_id
   vcn_id         = oci_core_vcn.main.id
   display_name   = "private"
 
@@ -76,7 +76,7 @@ resource "oci_core_route_table" "private" {
 
 # The rules follow Oracle's example for flannel, a private API endpoint and private nodes.
 resource "oci_core_security_list" "endpoint" {
-  compartment_id = var.compartment_id
+  compartment_id = var.oracle_compartment_id
   vcn_id         = oci_core_vcn.main.id
   display_name   = "endpoint"
 
@@ -142,7 +142,7 @@ resource "oci_core_security_list" "endpoint" {
 }
 
 resource "oci_core_security_list" "nodes" {
-  compartment_id = var.compartment_id
+  compartment_id = var.oracle_compartment_id
   vcn_id         = oci_core_vcn.main.id
   display_name   = "nodes"
 
@@ -212,7 +212,7 @@ resource "oci_core_security_list" "nodes" {
 }
 
 resource "oci_core_security_list" "load_balancers" {
-  compartment_id = var.compartment_id
+  compartment_id = var.oracle_compartment_id
   vcn_id         = oci_core_vcn.main.id
   display_name   = "load-balancers"
 
@@ -236,7 +236,7 @@ resource "oci_core_security_list" "load_balancers" {
 }
 
 resource "oci_core_subnet" "endpoint" {
-  compartment_id             = var.compartment_id
+  compartment_id             = var.oracle_compartment_id
   vcn_id                     = oci_core_vcn.main.id
   display_name               = "endpoint"
   dns_label                  = "endpoint"
@@ -247,7 +247,7 @@ resource "oci_core_subnet" "endpoint" {
 }
 
 resource "oci_core_subnet" "nodes" {
-  compartment_id             = var.compartment_id
+  compartment_id             = var.oracle_compartment_id
   vcn_id                     = oci_core_vcn.main.id
   display_name               = "nodes"
   dns_label                  = "nodes"
@@ -258,7 +258,7 @@ resource "oci_core_subnet" "nodes" {
 }
 
 resource "oci_core_subnet" "load_balancers" {
-  compartment_id    = var.compartment_id
+  compartment_id    = var.oracle_compartment_id
   vcn_id            = oci_core_vcn.main.id
   display_name      = "load-balancers"
   dns_label         = "lb"

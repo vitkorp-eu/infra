@@ -1,10 +1,10 @@
 data "oci_identity_availability_domains" "all" {
-  compartment_id = var.compartment_id
+  compartment_id = var.oracle_compartment_id
 }
 
 data "oci_containerengine_node_pool_option" "all" {
   node_pool_option_id = "all"
-  compartment_id      = var.compartment_id
+  compartment_id      = var.oracle_compartment_id
 }
 
 locals {
@@ -18,7 +18,7 @@ locals {
 }
 
 resource "oci_containerengine_cluster" "main" {
-  compartment_id     = var.compartment_id
+  compartment_id     = var.oracle_compartment_id
   vcn_id             = oci_core_vcn.main.id
   name               = "main"
   type               = "BASIC_CLUSTER"
@@ -39,7 +39,7 @@ resource "oci_containerengine_cluster" "main" {
 }
 
 resource "oci_containerengine_node_pool" "main" {
-  compartment_id     = var.compartment_id
+  compartment_id     = var.oracle_compartment_id
   cluster_id         = oci_containerengine_cluster.main.id
   name               = "main"
   kubernetes_version = var.kubernetes_version

@@ -1,6 +1,6 @@
 # The only way to reach the private API endpoint from outside.
 resource "oci_core_security_list" "bastion" {
-  compartment_id = var.compartment_id
+  compartment_id = var.oracle_compartment_id
   vcn_id         = oci_core_vcn.main.id
   display_name   = "bastion"
 
@@ -15,7 +15,7 @@ resource "oci_core_security_list" "bastion" {
 }
 
 resource "oci_core_subnet" "bastion" {
-  compartment_id             = var.compartment_id
+  compartment_id             = var.oracle_compartment_id
   vcn_id                     = oci_core_vcn.main.id
   display_name               = "bastion"
   dns_label                  = "bastion"
@@ -25,7 +25,7 @@ resource "oci_core_subnet" "bastion" {
 }
 
 resource "oci_bastion_bastion" "main" {
-  compartment_id   = var.compartment_id
+  compartment_id   = var.oracle_compartment_id
   bastion_type     = "STANDARD"
   name             = "main"
   target_subnet_id = oci_core_subnet.bastion.id
