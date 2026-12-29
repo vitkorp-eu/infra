@@ -167,7 +167,7 @@ resource "oci_core_security_list" "nodes" {
 
   # Load balancer to node ports and to the kube-proxy health check.
   ingress_security_rules {
-    protocol = "all"
+    protocol = local.tcp
     source   = local.lb_cidr
     tcp_options {
       min = 30000
@@ -176,7 +176,7 @@ resource "oci_core_security_list" "nodes" {
   }
 
   ingress_security_rules {
-    protocol = "all"
+    protocol = local.tcp
     source   = local.lb_cidr
     tcp_options {
       min = 10256
