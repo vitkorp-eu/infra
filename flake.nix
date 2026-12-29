@@ -20,6 +20,9 @@
             kubectl
             argocd
             opentofu
+            oci-cli
+            secretspec
+            infisical
             # Local cluster.
             kind
           ];
