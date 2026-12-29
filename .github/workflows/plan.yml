@@ -1,0 +1,26 @@
+# Previews cluster changes on pull requests, with a login that can only read.
+name: Plan
+
+on:
+  pull_request:
+    paths: [oracle/cluster/**, secretspec.toml, .github/**, flake.*]
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  plan:
+    name: Plan the cluster
+    # Runs from forks get no login.
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    env:
+      INFISICAL_IDENTITY_ID: ${{ vars.INFISICAL_IDENTITY_ID }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: cachix/install-nix-action@v32
+      - name: Plan
+        run: nix develop -c .github/tofu.sh plan -input=false -lock=false

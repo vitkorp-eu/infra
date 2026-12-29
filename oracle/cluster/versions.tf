@@ -11,6 +11,6 @@ terraform {
 
 provider "oci" {
   region              = var.region
-  auth                = "SecurityToken"
-  config_file_profile = "DEFAULT"
+  auth                = var.oci_auth
+  config_file_profile = var.oci_auth == "SecurityToken" ? "DEFAULT" : null
 }
