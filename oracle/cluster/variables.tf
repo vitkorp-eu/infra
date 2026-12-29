@@ -33,3 +33,9 @@ variable "node_memory_gb" {
   type    = number
   default = 12
 }
+
+# A browser session on a laptop; the workflows use WorkloadIdentityFederation.
+variable "oci_auth" {
+  type    = string
+  default = "SecurityToken"
+}
