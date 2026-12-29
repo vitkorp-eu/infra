@@ -56,7 +56,8 @@ resource "oci_identity_policy" "github" {
     [
       for permission in [
         "inspect compartments", "read virtual-network-family", "read cluster-family",
-        "read instance-family", "read bastion-family", "read objectstorage-namespaces",
+        "read instance-family", "read instance-agent-plugins", "read bastion-family",
+        "read objectstorage-namespaces", "inspect work-requests",
       ] : "allow any-user to ${permission} in tenancy where all {${local.any_workflow}}"
     ],
     [
